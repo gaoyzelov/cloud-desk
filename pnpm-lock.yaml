@@ -27,8 +27,8 @@ importers:
         specifier: 2.9.0
         version: 2.9.0
       emf-converter:
-        specifier: 3.5.1
-        version: 3.5.1(@napi-rs/canvas@1.1.0)
+        specifier: 5.0.8
+        version: 5.0.8(@napi-rs/canvas@1.1.0)
       mpegts.js:
         specifier: 1.8.2
         version: 1.8.2
@@ -1329,6 +1329,15 @@ packages:
 
   emf-converter@3.5.1:
     resolution: {integrity: sha512-ujLWqrNg1y6U9/zJTOzyehCc+yqncys8PecF0fJbtQh7sRK0aKTlqav8O5LT9K67l8L31nigwEr2Xl139ZFo0w==}
+    peerDependencies:
+      '@napi-rs/canvas': ^1.0.9
+    peerDependenciesMeta:
+      '@napi-rs/canvas':
+        optional: true
+
+  emf-converter@5.0.8:
+    resolution: {integrity: sha512-DcHFjUOvMphC57VJpkP7+Jdf8Us9l50drEJlEje2q+BSaX0EaeJzpdXQKjwqYLtkI3cDxv6UKY7M9tVQb4r3Jg==}
+    hasBin: true
     peerDependencies:
       '@napi-rs/canvas': ^1.0.9
     peerDependenciesMeta:
@@ -3284,6 +3293,10 @@ snapshots:
       zrender: 6.1.0
 
   emf-converter@3.5.1(@napi-rs/canvas@1.1.0):
+    optionalDependencies:
+      '@napi-rs/canvas': 1.1.0
+
+  emf-converter@5.0.8(@napi-rs/canvas@1.1.0):
     optionalDependencies:
       '@napi-rs/canvas': 1.1.0
 
