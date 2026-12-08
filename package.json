@@ -44,7 +44,7 @@
     "@open-file-viewer/vue": "1.0.0",
     "@tauri-apps/api": "2.13.0",
     "@tauri-apps/plugin-dialog": "2.9.0",
-    "emf-converter": "3.5.1",
+    "emf-converter": "5.0.8",
     "mpegts.js": "1.8.2",
     "naive-ui": "2.45.3",
     "pdfjs-dist": "6.5.438",
