@@ -1,0 +1,57 @@
+[package]
+name = "clouddesk"
+version = "0.3.0"
+description = "CloudDesk desktop client for MinIO and Aliyun OSS"
+authors = ["Gao Ye"]
+license = "MIT"
+edition = "2024"
+rust-version = "1.94.1"
+repository = "https://github.com/gaoyzelov/cloud-desk"
+homepage = "https://github.com/gaoyzelov/cloud-desk"
+keywords = ["minio", "s3", "aliyun-oss", "tauri", "desktop"]
+categories = ["gui", "filesystem"]
+publish = false
+
+[lib]
+name = "clouddesk_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.0", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-single-instance = "2.5.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "fs", "sync", "io-util", "time"] }
+tokio-util = { version = "0.7.20", features = ["io", "rt"] }
+futures-util = "0.3.34"
+aws-config = "1.13.4"
+aws-sdk-s3 = "1.163.0"
+aws-credential-types = "1.3.1"
+aws-smithy-types = { version = "1.10.0", features = ["rt-tokio"] }
+http-body = "1"
+http-body-util = "0.1"
+keyring = { version = "4.2.0", features = ["windows-native-keyring-store"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+async-trait = "0.1"
+chrono = "0.4.45"
+indexmap = "2.14.2"
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+tar = "0.4.46"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio-test = "0.4"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

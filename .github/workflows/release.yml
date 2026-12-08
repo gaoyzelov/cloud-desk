@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build NSIS installer and draft release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@1.99.1
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify tag matches the three version fields
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          node -e '
+            const fs = require("fs");
+            const pkg = require("./package.json").version;
+            const conf = JSON.parse(fs.readFileSync("src-tauri/tauri.conf.json", "utf8")).version;
+            const cargo = fs.readFileSync("src-tauri/Cargo.toml", "utf8").match(/^version\s*=\s*"([^"]+)"/m)[1];
+            const tag = process.argv[1];
+            if (![pkg, conf, cargo].every((v) => v === tag)) {
+              console.error({ tag, packageJson: pkg, tauriConf: conf, cargo });
+              process.exit(1);
+            }
+            console.log("version ok:", tag);
+          ' "$tag"
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tauriScript: pnpm tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: "CloudDesk ${{ github.ref_name }}"
+          releaseBody: "更新内容见 CHANGELOG.md。安装包未签名，Windows SmartScreen 可能提示。"
+          releaseDraft: true
+          prerelease: false
