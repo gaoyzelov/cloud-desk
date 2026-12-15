@@ -43,7 +43,7 @@ chrono = "0.4.45"
 indexmap = "2.14.2"
 zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 tar = "0.4.46"
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 
 [dev-dependencies]
 tempfile = "3"
